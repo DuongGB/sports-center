@@ -13,6 +13,16 @@
 
 > **Enterprise-grade, high-performance sports court booking and facility management system.** Engineered using a modern decoupled architecture with **Spring Boot 4** and **React 19**, featuring real-time availability checks, automated QR-ticket workflows, PayPal standard payment processing, Google Gemini AI assistant integration, and production-ready PostgreSQL migrations with Liquibase.
 
+## Video demo
+
+<a href="docs/media/sports-center.mp4"><img src="docs/media/sports-center.avif" width="100%" alt="Watch the D-Sport Center demo showing an AI-assisted court search, booking, QR check-in, and the staff dashboard"></a>
+
+[Watch the Full HD demo · 1 minute](docs/media/sports-center.mp4)
+
+At **00:05**, a player asks the Gemini assistant how much a badminton court costs from 6 to 7 PM. Follow the booking through QR check-in, then see staff manage reservations at **00:33** and export revenue reports at **00:44**. The mobile walkthrough starts at **00:54**.
+
+The demo uses Vietnamese captions and sample data. AI replies, payment processing, and check-in results are simulated.
+
 ---
 
 ## 📝 Copyright & License

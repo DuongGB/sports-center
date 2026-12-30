@@ -1,11 +1,12 @@
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { QRCodeSVG } from "qrcode.react";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useEffectEvent, useState, useRef } from "react";
 import { apiCall } from "@/config/api";
 import { toast } from "react-toastify";
 import {
@@ -28,19 +29,27 @@ export default function QrModal({ isOpen, onClose, booking }) {
   const pendingTimerRef = useRef(null);
   const qrRef = useRef(null);
 
+  const requestId = useRef(null);
+
   const fetchQr = async () => {
     if (!booking?.id || booking?.bookingStatus === "PENDING") return;
+    const request = Symbol();
+    requestId.current = request;
     setIsLoading(true);
     setError(null);
     try {
       const response = await apiCall(`/qr/booking/${booking.id}`);
-      if (response.success) {
+      if (request !== requestId.current) return;
+      if (response.success && response.data?.token) {
         setQrData({
           ...response.data,
           bookingId: booking.id,
         });
+      } else {
+        setError(response.message || "Không thể lấy mã QR");
       }
     } catch (err) {
+      if (request !== requestId.current) return;
       console.error("Lỗi khi tải mã QR:", err);
       const msg = err.message || "Không thể lấy mã QR";
       setError(msg);
@@ -48,9 +57,16 @@ export default function QrModal({ isOpen, onClose, booking }) {
         toast.error(msg);
       }
     } finally {
-      setIsLoading(false);
+      if (request === requestId.current) setIsLoading(false);
     }
   };
+
+  const loadQrIfNeeded = useEffectEvent(() => {
+    const expired = qrData?.expiredAt && Date.parse(qrData.expiredAt) <= Date.now();
+    if (!qrData || qrData.bookingId !== booking.id || expired || error || isLoading) {
+      fetchQr();
+    }
+  });
 
   useEffect(() => {
     if (isOpen && booking?.id) {
@@ -77,22 +93,18 @@ export default function QrModal({ isOpen, onClose, booking }) {
           setPendingTimeLeft(`${m}:${s}`);
         };
 
-        calculatePendingTime();
         pendingTimerRef.current = setInterval(calculatePendingTime, 1000);
+        calculatePendingTime();
       } else {
-        const isExpired =
-          qrData?.expiredAt &&
-          new Date(qrData.expiredAt).getTime() <= new Date().getTime();
-        if (!qrData || qrData.bookingId !== booking.id || isExpired || error) {
-          fetchQr();
-        }
+        loadQrIfNeeded();
       }
     }
 
     return () => {
+      requestId.current = null;
       if (pendingTimerRef.current) clearInterval(pendingTimerRef.current);
     };
-  }, [isOpen, booking?.id, booking?.bookingStatus]);
+  }, [isOpen, booking?.id, booking?.bookingStatus, booking?.createdAt]);
 
   useEffect(() => {
     if (qrData?.expiredAt) {
@@ -126,14 +138,16 @@ export default function QrModal({ isOpen, onClose, booking }) {
         setTimeLeft(timeStr);
       };
 
-      calculateTimeLeft();
       timerRef.current = setInterval(calculateTimeLeft, 1000);
+      calculateTimeLeft();
     }
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, [qrData]);
+
+  if (!booking) return null;
 
   const handleDownload = () => {
     const svg = qrRef.current.querySelector("svg");
@@ -166,14 +180,17 @@ export default function QrModal({ isOpen, onClose, booking }) {
           <DialogTitle className="text-center font-black">
             QR CHECK-IN
           </DialogTitle>
+          <DialogDescription className="sr-only">
+            Kiểm tra trạng thái đặt sân và mã QR để nhận sân.
+          </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col items-center justify-center py-4">
-          {isLoading ? (
+          {booking.bookingStatus !== "PENDING" && isLoading ? (
             <div className="flex flex-col items-center text-muted-foreground gap-4 py-8">
               <Loader2 className="h-10 w-10 animate-spin text-primary" />
               <p className="font-medium">Đang kiểm tra dữ liệu...</p>
             </div>
-          ) : error ? (
+          ) : booking.bookingStatus !== "PENDING" && error ? (
             <div className="flex flex-col items-center py-8 px-6 text-center w-full">
               <div className="w-20 h-20 rounded-full bg-rose-100 flex items-center justify-center mb-6">
                 <XCircle className="h-10 w-10 text-rose-600" />

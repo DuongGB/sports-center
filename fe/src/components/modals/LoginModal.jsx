@@ -1,12 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "@/store/authSlice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { X } from "lucide-react";
 
-export default function LoginModal({
-  isOpen,
+export default function LoginModal({ isOpen, ...props }) {
+  if (!isOpen) return null;
+  return <LoginForm key={props.registeredEmail} {...props} />;
+}
+
+function LoginForm({
   onClose,
   onSwitchToRegister,
   onForgotPassword,
@@ -17,20 +21,11 @@ export default function LoginModal({
   const { loading, error } = useSelector((state) => state.auth);
 
   const [formData, setFormData] = useState({
-    identifier: "",
+    identifier: registeredEmail || "",
     password: "",
   });
   const [formError, setFormError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
-  useEffect(() => {
-    if (!isOpen) {
-      setFormData({ identifier: "", password: "" });
-      setFormError("");
-    } else if (registeredEmail) {
-      setFormData((prev) => ({ ...prev, identifier: registeredEmail }));
-    }
-  }, [isOpen, registeredEmail]);
 
   const handleChange = (e) => {
     let { name, value } = e.target;
@@ -71,8 +66,6 @@ export default function LoginModal({
       setFormError(err || "Đăng nhập thất bại");
     }
   };
-
-  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">

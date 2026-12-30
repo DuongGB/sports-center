@@ -1,54 +1,32 @@
-import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Star, Loader2 } from "lucide-react";
-import { reviewService } from "@/services/reviewService";
-import { toast } from "react-toastify";
+import { useBookingReview } from "@/hooks/useBookingReview";
 
-export default function ViewReviewModal({ isOpen, onClose, booking }) {
-  const [review, setReview] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (isOpen && booking) {
-      setLoading(true);
-      reviewService.getReviewByBookingId(booking.id)
-        .then((res) => {
-          if (res.success) {
-            setReview(res.data);
-          } else {
-            toast.error("Không thể tải đánh giá");
-            onClose();
-          }
-        })
-        .catch((err) => {
-          console.error(err);
-          toast.error("Lỗi khi tải đánh giá");
-          onClose();
-        })
-        .finally(() => {
-          setLoading(false);
-        });
-    }
-  }, [isOpen, booking, onClose]);
+export default function ViewReviewModal({ onClose, booking }) {
+  const review = useBookingReview(booking.id, onClose);
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Đánh giá sân {booking?.courtName}</DialogTitle>
+          <DialogDescription className="sr-only">
+            Xem số sao, nhận xét và phản hồi của trung tâm.
+          </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col items-center space-y-4 py-4">
-          {loading ? (
+          {!review ? (
             <div className="flex flex-col items-center justify-center p-8">
               <Loader2 className="h-8 w-8 animate-spin text-primary mb-2" />
               <p className="text-sm text-muted-foreground">Đang tải đánh giá...</p>
             </div>
-          ) : review ? (
+          ) : (
             <>
               <div className="flex gap-2">
                 {[1, 2, 3, 4, 5].map((star) => (
@@ -78,8 +56,6 @@ export default function ViewReviewModal({ isOpen, onClose, booking }) {
                 </div>
               )}
             </>
-          ) : (
-            <p className="text-sm text-muted-foreground">Không tìm thấy đánh giá.</p>
           )}
         </div>
       </DialogContent>

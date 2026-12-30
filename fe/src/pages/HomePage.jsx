@@ -1,8 +1,7 @@
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { useCourts } from "@/hooks/useCourts";
 import { useSportTypes } from "@/hooks/useSportTypes";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,14 +38,6 @@ import {
 import CourtReviewsModal from "@/components/modals/CourtReviewsModal";
 import { useActiveEventsQuery } from "@/hooks/queries/useEventQueries";
 import { useMyBookingsQuery } from "@/hooks/queries/useBookingQueries";
-
-const navLinks = [
-  { label: "Trang chủ", href: "#home" },
-  { label: "Đặt sân", href: "#booking" },
-  { label: "Sân thể thao", href: "#sports" },
-  { label: "Bảng giá", href: "#pricing" },
-  { label: "Liên hệ", href: "#contact" },
-];
 
 const pricePlans = [
   {

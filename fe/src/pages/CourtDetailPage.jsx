@@ -23,6 +23,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function CourtDetailPage() {
   const { id } = useParams();
+  return <CourtDetail key={id} id={id} />;
+}
+
+function CourtDetail({ id }) {
   const navigate = useNavigate();
 
   const {
@@ -39,8 +43,7 @@ export default function CourtDetailPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setSelectedImageIndex(0);
-  }, [id]);
+  }, []);
 
   const calculateDiscountedPrice = (court, events) => {
     if (!court || !events || events.length === 0) return null;

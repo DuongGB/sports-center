@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { chatAiService } from "../../services/chatAiService";
-import { useTheme } from "../theme-provider";
+import { useTheme } from "@/hooks/useTheme";
 
 const QUICK_SUGGESTIONS = [
   { label: "Xem danh sách sân", icon: "🏟️" },
@@ -104,7 +104,7 @@ export default function AIChatWidget() {
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, aiMsg]);
-    } catch (error) {
+    } catch {
       const errorMsg = {
         role: "ai",
         content: "Xin lỗi, có lỗi xảy ra. Vui lòng thử lại sau! 😔",

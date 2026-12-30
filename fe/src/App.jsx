@@ -39,7 +39,7 @@ import AIChatWidget from "./components/chat/AIChatWidget";
 import CourtDetailPage from "./pages/CourtDetailPage";
 import EventsPage from "./pages/admin/EventsPage";
 import ScannerPage from "./pages/admin/ScannerPage";
-import { useTheme } from "./components/theme-provider";
+import { useTheme } from "@/hooks/useTheme";
 
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 

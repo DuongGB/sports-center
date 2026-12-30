@@ -33,7 +33,7 @@ export const apiCall = async (endpoint, options = {}) => {
   
   try {
     data = text ? JSON.parse(text) : {};
-  } catch (e) {
+  } catch {
     if (!response.ok) {
       throw new Error(`Lỗi hệ thống (${response.status}): Vui lòng thử lại sau`);
     }
