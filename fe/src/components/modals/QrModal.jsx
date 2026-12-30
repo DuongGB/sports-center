@@ -147,6 +147,8 @@ export default function QrModal({ isOpen, onClose, booking }) {
     };
   }, [qrData]);
 
+  if (!booking) return null;
+
   const handleDownload = () => {
     const svg = qrRef.current.querySelector("svg");
     const svgData = new XMLSerializer().serializeToString(svg);
