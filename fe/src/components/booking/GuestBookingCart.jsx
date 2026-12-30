@@ -96,7 +96,7 @@ export default function GuestBookingCart() {
                 };
               }
             }
-          } catch (e) {
+          } catch {
             console.warn(`Could not sync booking ${b.id}`);
           }
           return b;

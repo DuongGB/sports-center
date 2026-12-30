@@ -42,7 +42,6 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { formatDate } from "@/utils/dateUtils";
 
 // ===== Helpers =====
 const formatCurrency = (val) => {
@@ -89,7 +88,7 @@ const SPORT_COLORS = [
 const PIE_COLORS = ["#f59e0b", "#10b981", "#ef4444", "#3b82f6"];
 
 // ===== Custom Tooltip =====
-const CustomTooltip = ({ active, payload, label, suffix = "đ" }) => {
+const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload || payload.length === 0) return null;
   return (
     <div className="rounded-lg border border-border bg-card px-3 py-2 shadow-xl text-xs">
@@ -634,7 +633,7 @@ export default function DashboardPage() {
                     innerRadius={55}
                     paddingAngle={3}
                     strokeWidth={0}
-                    label={({ statusLabel, count, percent }) =>
+                    label={({ statusLabel, count }) =>
                       `${statusLabel} (${count})`
                     }
                     labelLine={{

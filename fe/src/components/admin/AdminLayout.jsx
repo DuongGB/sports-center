@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useEffectEvent } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -79,7 +79,7 @@ const formatRelativeTime = (dateString) => {
     const month = (date.getMonth() + 1).toString().padStart(2, "0");
     const year = date.getFullYear();
     return `${day}/${month}/${year}`;
-  } catch (e) {
+  } catch {
     return "";
   }
 };
@@ -111,6 +111,8 @@ const AdminLayout = () => {
       console.error("Failed to load notifications", e);
     }
   };
+
+  const refreshCurrentPage = useEffectEvent(() => fetchNotifications(notifPage));
 
   // Fetch initial notifications
   useEffect(() => {
@@ -206,7 +208,7 @@ const AdminLayout = () => {
               </div>
             );
             // Sync with backend metadata in the background
-            fetchNotifications(notifPage);
+            refreshCurrentPage();
           } catch (err) {
             console.error("Error handling incoming live notification", err);
           }

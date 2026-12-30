@@ -313,8 +313,6 @@ export default function BookingPage() {
   };
 
   const pricing = calculateTotalPrice();
-  const totalPrice = pricing.total;
-
 
   const formatPrice = (p) =>
     p != null ? p.toLocaleString("vi-VN") + "đ" : "N/A";

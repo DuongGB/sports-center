@@ -121,32 +121,34 @@ export default function MyBookingsPage() {
     [],
   );
 
-  const handleCancelBooking = async (bookingId) => {
-    const confirmToastId = toast.info(
-      <div className="flex flex-col gap-3">
-        <p className="font-medium">
-          Bạn có chắc chắn muốn hủy đơn đặt sân này không?
-        </p>
-        <div className="flex justify-end gap-2">
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => toast.dismiss(confirmToastId)}
-          >
-            Bỏ qua
-          </Button>
-          <Button
-            size="sm"
-            variant="destructive"
-            onClick={async () => {
-              toast.dismiss(confirmToastId);
-              await executeCancelBooking(bookingId);
-            }}
-          >
-            Hủy đơn
-          </Button>
+  const handleCancelBooking = (bookingId) => {
+    toast.info(
+      ({ closeToast }) => (
+        <div className="flex flex-col gap-3">
+          <p className="font-medium">
+            Bạn có chắc chắn muốn hủy đơn đặt sân này không?
+          </p>
+          <div className="flex justify-end gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => closeToast()}
+            >
+              Bỏ qua
+            </Button>
+            <Button
+              size="sm"
+              variant="destructive"
+              onClick={async () => {
+                closeToast();
+                await executeCancelBooking(bookingId);
+              }}
+            >
+              Hủy đơn
+            </Button>
+          </div>
         </div>
-      </div>,
+      ),
       {
         position: "top-right",
         autoClose: false,
@@ -455,9 +457,9 @@ export default function MyBookingsPage() {
         />
       )}
 
-      {selectedBooking && (
+      {selectedBooking && isReviewModalOpen && (
         <ReviewModal
-          isOpen={isReviewModalOpen}
+          key={selectedBooking.id}
           onClose={handleCloseReviewModal}
           booking={selectedBooking}
           onSuccess={() => refetch()}
@@ -472,9 +474,9 @@ export default function MyBookingsPage() {
         />
       )}
 
-      {selectedBooking && (
+      {selectedBooking && isViewReviewModalOpen && (
         <ViewReviewModal
-          isOpen={isViewReviewModalOpen}
+          key={selectedBooking.id}
           onClose={handleCloseViewReviewModal}
           booking={selectedBooking}
         />

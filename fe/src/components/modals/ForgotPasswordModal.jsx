@@ -6,7 +6,7 @@ import { authService } from "@/services/authService";
 import { toast } from "react-toastify";
 import { Mail, ArrowLeft, Loader2 } from "lucide-react";
 
-export default function ForgotPasswordModal({ isOpen, onClose, onBackToLogin }) {
+export default function ForgotPasswordModal({ isOpen, onBackToLogin }) {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);

@@ -5,7 +5,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client/dist/sockjs";
 import { WS_URL } from "../../config/api";
-import { useTheme } from "../theme-provider";
+import { useTheme } from "@/hooks/useTheme";
 
 export default function ChatWidget() {
   const { theme } = useTheme();

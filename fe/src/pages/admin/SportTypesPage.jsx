@@ -26,7 +26,6 @@ export default function SportTypesPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState("add"); // 'add' | 'edit' | 'view'
   const [formData, setFormData] = useState({ id: "", name: "", prices: [] });
-  const [formError, setFormError] = useState("");
 
   useEffect(() => {
     setFilters(sportTypeFilters);
@@ -47,7 +46,6 @@ export default function SportTypesPage() {
   const openAddModal = () => {
     setModalMode("add");
     setFormData({ id: "", name: "", prices: [] });
-    setFormError("");
     setIsModalOpen(true);
   };
 
@@ -68,7 +66,6 @@ export default function SportTypesPage() {
       name: item.name,
       prices: formatPrices(item.prices),
     });
-    setFormError("");
     setIsModalOpen(true);
   };
 
@@ -79,7 +76,6 @@ export default function SportTypesPage() {
       name: item.name,
       prices: formatPrices(item.prices),
     });
-    setFormError("");
     setIsModalOpen(true);
   };
 

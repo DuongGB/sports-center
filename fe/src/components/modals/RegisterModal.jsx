@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { registerUser } from "@/store/authSlice";
 import { Button } from "@/components/ui/button";
@@ -6,8 +6,12 @@ import { Input } from "@/components/ui/input";
 import { X } from "lucide-react";
 import { toast } from "react-toastify";
 
-export default function RegisterModal({
-  isOpen,
+export default function RegisterModal({ isOpen, ...props }) {
+  if (!isOpen) return null;
+  return <RegisterForm {...props} />;
+}
+
+function RegisterForm({
   onClose,
   onSwitchToLogin,
   onSuccess,
@@ -26,21 +30,6 @@ export default function RegisterModal({
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
-
-  useEffect(() => {
-    if (!isOpen) {
-      setFormData({
-        fullName: "",
-        phone: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-      });
-      setAgreedToTerms(false);
-      setFormError("");
-    }
-  }, [isOpen]);
 
   const handleChange = (e) => {
     let { name, value } = e.target;
@@ -150,8 +139,6 @@ export default function RegisterModal({
       setFormError(err || "Đăng ký thất bại");
     }
   };
-
-  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">

@@ -5,7 +5,7 @@ export const chatService = {
     try {
       const response = await apiCall(`/chat/conversations/guest/${phone}`);
       return response.data || response;
-    } catch (error) {
+    } catch {
       return null;
     }
   },
@@ -14,7 +14,7 @@ export const chatService = {
     try {
       const response = await apiCall(`/chat/conversations/user/${userId}`);
       return response.data || response;
-    } catch (error) {
+    } catch {
       return null;
     }
   },

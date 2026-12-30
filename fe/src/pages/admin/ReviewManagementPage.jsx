@@ -37,7 +37,6 @@ import {
 
 export default function ReviewManagementPage() {
   const queryClient = useQueryClient();
-  const [deleteId, setDeleteId] = useState(null);
   const [viewReview, setViewReview] = useState(null);
   const [replyReview, setReplyReview] = useState(null);
   const [replyText, setReplyText] = useState("");

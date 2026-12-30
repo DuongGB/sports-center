@@ -1,4 +1,4 @@
-import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { chatService } from "@/services/chatService";
 
 const DEFAULT_STALE_TIME = 10 * 60 * 1000; // 10 minutes, WebSocket will handle real-time sync
